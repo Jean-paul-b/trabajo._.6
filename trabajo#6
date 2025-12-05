@@ -1,0 +1,60 @@
+import java.util.ArrayList;
+
+public class Biblioteca {
+
+    private ArrayList<Libro> libros = new ArrayList<>();
+    private ArrayList<Usuario> usuarios = new ArrayList<>();
+    private ArrayList<Prestamo> prestamos = new ArrayList<>();
+
+    public void agregarLibro(Libro libro) {
+        libros.add(libro);
+    }
+
+    public void registrarUsuario(Usuario u) {
+        usuarios.add(u);
+    }
+
+    public void prestarLibro(int idUsuario, String tituloLibro) {
+        Usuario usuario = null;
+        for (Usuario u : usuarios) {
+            if (u.getIdUsuario() == idUsuario) {
+                usuario = u;
+                break;
+            }
+        }
+
+        if (usuario == null) {
+            System.out.println("Usuario no encontrado.");
+            return;
+        }
+
+        Libro libro = null;
+        for (Libro l : libros) {
+            if (l.getTitulo().equalsIgnoreCase(tituloLibro)) {
+                libro = l;
+                break;
+            }
+        }
+
+        if (libro == null) {
+            System.out.println("Libro no disponible.");
+            return;
+        }
+
+        Prestamo p = new Prestamo(usuario, libro, java.time.LocalDate.now().plusDays(7));
+        prestamos.add(p);
+
+        System.out.println("Préstamo realizado con éxito.");
+    }
+
+    public void listarPrestamos() {
+        if (prestamos.isEmpty()) {
+            System.out.println("No hay préstamos registrados.");
+            return;
+        }
+
+        for (Prestamo p : prestamos) {
+            System.out.println(p);
+        }
+    }
+}
